@@ -1,0 +1,15 @@
+const ordinals = { 1: '1st', 2: '2nd', 3: '3rd' };
+
+export const yearLabel = (year) => `${ordinals[year] ?? `${year}th`} year`;
+export const semesterLabel = (semester) => `Semester ${semester}`;
+
+// '2026-10-15' -> '15 Oct 2026'
+export const formatDate = (value) =>
+  value
+    ? new Date(`${value}T00:00:00Z`).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
+    : '—';

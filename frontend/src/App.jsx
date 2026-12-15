@@ -9,6 +9,12 @@ import Login from './pages/auth/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Unauthorized from './pages/Unauthorized.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
+import Departments from './pages/admin/Departments.jsx';
+import ExamForm from './pages/admin/ExamForm.jsx';
+import Exams from './pages/admin/Exams.jsx';
+import StudentForm from './pages/admin/StudentForm.jsx';
+import Students from './pages/admin/Students.jsx';
+import Subjects from './pages/admin/Subjects.jsx';
 
 export default function App() {
   const { isAuthenticated, user } = useAuth();
@@ -27,14 +33,18 @@ export default function App() {
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
-          <Route
-            path="students"
-            element={<PagePlaceholder title="Students" description="Add, search, edit and remove student records." />}
-          />
-          <Route
-            path="exams"
-            element={<PagePlaceholder title="Exams" description="Create examinations with subjects, maximum marks and passing marks." />}
-          />
+          <Route path="students">
+            <Route index element={<Students />} />
+            <Route path="new" element={<StudentForm />} />
+            <Route path=":id/edit" element={<StudentForm />} />
+            <Route path="departments" element={<Departments />} />
+          </Route>
+          <Route path="exams">
+            <Route index element={<Exams />} />
+            <Route path="new" element={<ExamForm />} />
+            <Route path=":id/edit" element={<ExamForm />} />
+            <Route path="subjects" element={<Subjects />} />
+          </Route>
           <Route
             path="marks"
             element={<PagePlaceholder title="Marks entry" description="Enter and update marks for each student and subject." />}
