@@ -1,7 +1,10 @@
 import pg from 'pg';
 import { env } from './env.js';
 
-const { Pool } = pg;
+const { Pool, types } = pg;
+
+// Return DATE columns as plain 'YYYY-MM-DD' text (avoids time-zone shifts).
+types.setTypeParser(1082, (value) => value);
 
 export const pool = new Pool({
   connectionString: env.databaseUrl,
@@ -17,6 +20,22 @@ pool.on('error', (err) => {
 
 // Simple helper so the rest of the code does not import the pool directly.
 export const query = (text, params) => pool.query(text, params);
+
+// Runs several queries as one all-or-nothing unit.
+export async function withTransaction(callback) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await callback(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
 
 export async function testConnection() {
   const result = await pool.query('SELECT NOW() AS now');

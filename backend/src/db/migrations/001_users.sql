@@ -1,5 +1,4 @@
--- ResultIQ database schema (authentication tables)
--- More tables (departments, students, exams, marks) are added in later tasks.
+-- 001: users table (authentication)
 
 CREATE TABLE IF NOT EXISTS users (
   id            SERIAL PRIMARY KEY,
