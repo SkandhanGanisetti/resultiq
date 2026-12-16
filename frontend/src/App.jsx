@@ -4,16 +4,20 @@ import { homePathForRole } from './utils/roles.js';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
 import AdminLayout from './components/layout/AdminLayout.jsx';
 import StudentLayout from './components/layout/StudentLayout.jsx';
-import PagePlaceholder from './components/PagePlaceholder.jsx';
 import Login from './pages/auth/Login.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Unauthorized from './pages/Unauthorized.jsx';
+import MyResults from './pages/student/MyResults.jsx';
+import Performance from './pages/student/Performance.jsx';
+import Profile from './pages/student/Profile.jsx';
+import ClassSummary from './pages/admin/ClassSummary.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
 import Departments from './pages/admin/Departments.jsx';
 import ExamForm from './pages/admin/ExamForm.jsx';
 import Exams from './pages/admin/Exams.jsx';
 import MarksEntry from './pages/admin/MarksEntry.jsx';
 import StudentForm from './pages/admin/StudentForm.jsx';
+import StudentResult from './pages/admin/StudentResult.jsx';
 import Students from './pages/admin/Students.jsx';
 import Subjects from './pages/admin/Subjects.jsx';
 
@@ -47,10 +51,10 @@ export default function App() {
             <Route path="subjects" element={<Subjects />} />
           </Route>
           <Route path="marks" element={<MarksEntry />} />
-          <Route
-            path="reports"
-            element={<PagePlaceholder title="Reports" description="Individual result reports and class-wise performance summaries, with PDF and CSV export." />}
-          />
+          <Route path="reports">
+            <Route index element={<ClassSummary />} />
+            <Route path="student/:studentId" element={<StudentResult />} />
+          </Route>
         </Route>
       </Route>
 
@@ -58,18 +62,9 @@ export default function App() {
       <Route element={<ProtectedRoute roles={['student']} />}>
         <Route path="/student" element={<StudentLayout />}>
           <Route index element={<Navigate to="results" replace />} />
-          <Route
-            path="results"
-            element={<PagePlaceholder title="My Results" description="Your marks, percentage, grade and pass or fail status for each exam." />}
-          />
-          <Route
-            path="performance"
-            element={<PagePlaceholder title="Performance" description="Charts of your subject-wise marks and progress across exams." />}
-          />
-          <Route
-            path="profile"
-            element={<PagePlaceholder title="Profile" description="Your student details." />}
-          />
+          <Route path="results" element={<MyResults />} />
+          <Route path="performance" element={<Performance />} />
+          <Route path="profile" element={<Profile />} />
         </Route>
       </Route>
 

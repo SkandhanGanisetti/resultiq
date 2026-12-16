@@ -13,3 +13,8 @@ export const formatDate = (value) =>
         timeZone: 'UTC',
       })
     : '—';
+
+export const formatMarks = (value) => (value === null || value === undefined ? '—' : String(Number(value)));
+
+export const formatPercent = (value) =>
+  value === null || value === undefined ? '—' : `${Number(value).toFixed(2)}%`;
