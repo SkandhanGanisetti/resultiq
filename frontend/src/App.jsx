@@ -12,6 +12,7 @@ import Dashboard from './pages/admin/Dashboard.jsx';
 import Departments from './pages/admin/Departments.jsx';
 import ExamForm from './pages/admin/ExamForm.jsx';
 import Exams from './pages/admin/Exams.jsx';
+import MarksEntry from './pages/admin/MarksEntry.jsx';
 import StudentForm from './pages/admin/StudentForm.jsx';
 import Students from './pages/admin/Students.jsx';
 import Subjects from './pages/admin/Subjects.jsx';
@@ -45,10 +46,7 @@ export default function App() {
             <Route path=":id/edit" element={<ExamForm />} />
             <Route path="subjects" element={<Subjects />} />
           </Route>
-          <Route
-            path="marks"
-            element={<PagePlaceholder title="Marks entry" description="Enter and update marks for each student and subject." />}
-          />
+          <Route path="marks" element={<MarksEntry />} />
           <Route
             path="reports"
             element={<PagePlaceholder title="Reports" description="Individual result reports and class-wise performance summaries, with PDF and CSV export." />}
