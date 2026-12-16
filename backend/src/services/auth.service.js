@@ -53,3 +53,19 @@ export async function getUserById(id) {
   if (!rows[0]) throw new AppError('User not found', 404);
   return toPublicUser(rows[0]);
 }
+
+export async function changePassword(userId, { currentPassword, newPassword }) {
+  const { rows } = await query('SELECT password_hash FROM users WHERE id = $1 AND is_active = TRUE', [userId]);
+  if (!rows[0]) throw new AppError('User not found', 404);
+
+  const matches = await bcrypt.compare(currentPassword, rows[0].password_hash);
+  if (!matches) {
+    // 400 (not 401) so the app does not mistake this for an expired login.
+    throw new AppError('Current password is incorrect', 400, [
+      { field: 'currentPassword', message: 'Current password is incorrect' },
+    ]);
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, 10);
+  await query('UPDATE users SET password_hash = $1 WHERE id = $2', [passwordHash, userId]);
+}

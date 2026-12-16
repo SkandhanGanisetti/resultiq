@@ -7,6 +7,8 @@ import studentRoutes from './students.routes.js';
 import subjectRoutes from './subjects.routes.js';
 import examRoutes from './exams.routes.js';
 import marksRoutes from './marks.routes.js';
+import resultRoutes from './results.routes.js';
+import meRoutes from './me.routes.js';
 
 const router = Router();
 
@@ -23,6 +25,8 @@ router.use('/departments', departmentRoutes);
 router.use('/students', studentRoutes);
 router.use('/subjects', subjectRoutes);
 router.use('/exams/:id/marks', marksRoutes);
+router.use('/results', resultRoutes);
+router.use('/me', meRoutes);
 router.use('/exams', examRoutes);
 
 export default router;
