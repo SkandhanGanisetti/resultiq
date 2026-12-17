@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, FileDown, FileSpreadsheet, TriangleAlert } from 'lucide-react';
+import { downloadStudentCsv, downloadStudentPdf } from '../../api/downloads.js';
 import { getStudentResult } from '../../api/results.js';
+import { useDownload } from '../../hooks/useDownload.js';
 import { getErrorMessage } from '../../utils/errors.js';
 import { formatDate, formatMarks, formatPercent, semesterLabel, yearLabel } from '../../utils/formatters.js';
 import BarChartCard from '../../components/charts/BarChartCard.jsx';
@@ -17,6 +19,7 @@ export default function StudentResult() {
   const [searchParams] = useSearchParams();
   const examId = searchParams.get('examId');
   const navigate = useNavigate();
+  const { busy, run } = useDownload();
 
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -88,6 +91,16 @@ export default function StudentResult() {
               <Badge variant={data.exam.status === 'published' ? 'success' : 'warning'}>
                 {data.exam.status === 'published' ? 'Published' : 'Draft'}
               </Badge>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button variant="secondary" loading={busy === 'pdf'} disabled={Boolean(busy)} onClick={() => run('pdf', () => downloadStudentPdf(studentId, examId))}>
+                <FileDown className="h-4 w-4" aria-hidden="true" />
+                Download PDF
+              </Button>
+              <Button variant="secondary" loading={busy === 'csv'} disabled={Boolean(busy)} onClick={() => run('csv', () => downloadStudentCsv(studentId, examId))}>
+                <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
+                Export CSV
+              </Button>
             </div>
             <p className="mt-3 border-t border-line pt-3 text-sm">
               <span className="font-medium">{data.exam.name}</span>

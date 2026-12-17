@@ -1,4 +1,6 @@
-import { GraduationCap, TriangleAlert } from 'lucide-react';
+import { FileDown, GraduationCap, TriangleAlert } from 'lucide-react';
+import { downloadMyResultPdf } from '../../api/downloads.js';
+import { useDownload } from '../../hooks/useDownload.js';
 import { useMyResults } from '../../hooks/useMyResults.js';
 import { formatDate, formatMarks, formatPercent, semesterLabel, yearLabel } from '../../utils/formatters.js';
 import Alert from '../../components/ui/Alert.jsx';
@@ -11,6 +13,7 @@ import StatCard from '../../components/ui/StatCard.jsx';
 
 export default function MyResults() {
   const { overview, examId, setExamId, detail, error, detailLoading, retry } = useMyResults();
+  const { busy, run } = useDownload();
 
   const student = overview?.student;
   const result = detail?.result;
@@ -51,14 +54,22 @@ export default function MyResults() {
             />
           ) : (
             <>
-              <div className="max-w-sm">
-                <Select label="Exam" value={examId} onChange={(event) => setExamId(event.target.value)}>
-                  {overview.exams.map(({ exam }) => (
-                    <option key={exam.id} value={exam.id}>
-                      {exam.name} ({exam.academicYear})
-                    </option>
-                  ))}
-                </Select>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div className="w-full max-w-sm">
+                  <Select label="Exam" value={examId} onChange={(event) => setExamId(event.target.value)}>
+                    {overview.exams.map(({ exam }) => (
+                      <option key={exam.id} value={exam.id}>
+                        {exam.name} ({exam.academicYear})
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+                {result && (
+                  <Button variant="secondary" loading={busy === 'pdf'} disabled={Boolean(busy)} onClick={() => run('pdf', () => downloadMyResultPdf(examId))}>
+                    <FileDown className="h-4 w-4" aria-hidden="true" />
+                    Download PDF
+                  </Button>
+                )}
               </div>
 
               {detailLoading && !detail && <Skeleton className="h-56 w-full" />}

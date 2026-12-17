@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChartColumn, ClipboardList, TriangleAlert } from 'lucide-react';
+import { ChartColumn, ClipboardList, FileDown, FileSpreadsheet, TriangleAlert } from 'lucide-react';
+import { downloadClassCsv, downloadClassPdf } from '../../api/downloads.js';
 import { getClassSummary } from '../../api/results.js';
 import { listExams } from '../../api/exams.js';
 import { listDepartments } from '../../api/departments.js';
+import { useDownload } from '../../hooks/useDownload.js';
 import { getErrorMessage } from '../../utils/errors.js';
 import { formatMarks, formatPercent, semesterLabel, yearLabel } from '../../utils/formatters.js';
 import BarChartCard from '../../components/charts/BarChartCard.jsx';
@@ -21,6 +23,7 @@ const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 export default function ClassSummary() {
   const navigate = useNavigate();
+  const { busy, run } = useDownload();
 
   const [exams, setExams] = useState(null);
   const [departments, setDepartments] = useState([]);
@@ -84,10 +87,33 @@ export default function ClassSummary() {
 
   const summary = data?.summary;
 
+  const filters = () => {
+    const params = { examId, departmentId };
+    if (year) params.year = year;
+    if (semester) params.semester = semester;
+    return params;
+  };
+
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Reports</h1>
-      <p className="mt-1 text-sm text-muted">Class-wise performance summary. Select a student to see the individual result.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold">Reports</h1>
+          <p className="mt-1 text-sm text-muted">Class-wise performance summary. Select a student to see the individual result.</p>
+        </div>
+        {data && summary.studentCount > 0 && (
+          <div className="flex gap-2">
+            <Button variant="secondary" loading={busy === 'pdf'} disabled={Boolean(busy)} onClick={() => run('pdf', () => downloadClassPdf(filters()))}>
+              <FileDown className="h-4 w-4" aria-hidden="true" />
+              Download PDF
+            </Button>
+            <Button variant="secondary" loading={busy === 'csv'} disabled={Boolean(busy)} onClick={() => run('csv', () => downloadClassCsv(filters()))}>
+              <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
+              Export CSV
+            </Button>
+          </div>
+        )}
+      </div>
 
       <div className="mt-6 grid gap-3 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4">
         <Select label="Exam" placeholder="Select exam" value={examId} onChange={onExamChange} disabled={!exams}>
