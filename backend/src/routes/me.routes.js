@@ -2,6 +2,7 @@ import { Router } from 'express';
 import * as controller from '../controllers/me.controller.js';
 import { authenticate, authorize } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
+import * as reports from '../controllers/reports.controller.js';
 import { myExamParamsSchema } from '../validators/results.validator.js';
 
 const router = Router();
@@ -12,5 +13,6 @@ router.use(authenticate, authorize('student'));
 router.get('/profile', controller.profile);
 router.get('/results', controller.results);
 router.get('/results/:examId', validate(myExamParamsSchema, 'params'), controller.resultDetail);
+router.get('/results/:examId/pdf', validate(myExamParamsSchema, 'params'), reports.myResultPdf);
 
 export default router;

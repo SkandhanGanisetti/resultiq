@@ -42,3 +42,15 @@ export function parseCsv(input) {
   }
   return rows;
 }
+
+// Builds CSV text from an array of rows (arrays of values).
+// Cells starting with = + - @ are prefixed with ' so spreadsheet apps
+// do not run them as formulas. The BOM lets Excel read UTF-8 names properly.
+export function toCsv(rows) {
+  const cell = (value) => {
+    let text = value === null || value === undefined ? '' : String(value);
+    if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+    return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+  return `\uFEFF${rows.map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;
+}

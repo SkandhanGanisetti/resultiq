@@ -8,7 +8,7 @@ const MAX_ERRORS = 100;
 const isValidMark = (value) =>
   typeof value === 'number' && Number.isFinite(value) && value >= 0 && Math.round(value * 100) / 100 === value;
 
-// ---------------------------------------------------------------- sheet
+// sheet
 
 export async function getMarksSheet(examId, { departmentId, year, semester, search }) {
   const examResult = await query(
@@ -92,7 +92,7 @@ export async function getMarksSheet(examId, { departmentId, year, semester, sear
   };
 }
 
-// ---------------------------------------------------------------- saving
+// saving
 
 async function loadExamSubjects(client, examId) {
   const exam = await client.query('SELECT id FROM exams WHERE id = $1', [examId]);
@@ -215,7 +215,7 @@ export async function saveMarks(examId, entries, userId) {
   });
 }
 
-// ---------------------------------------------------------------- CSV import
+// CSV import
 
 const normaliseHeader = (text) => text.trim().toLowerCase().replace(/[\s_-]+/g, '');
 const ENROLLMENT_HEADERS = new Set(['enrollmentno', 'enrollment', 'enrollmentnumber', 'rollno']);

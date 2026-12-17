@@ -2,7 +2,7 @@ import { query } from '../config/db.js';
 import { AppError } from '../utils/AppError.js';
 import { addRanks, calculateResult, round2 } from '../utils/results.js';
 
-// ---------------------------------------------------------------- loaders
+// loaders
 
 async function loadGradeScale() {
   const { rows } = await query(
@@ -116,7 +116,7 @@ function subjectAverages(entries) {
   return averages;
 }
 
-// ---------------------------------------------------------------- one student
+// one student
 
 export async function getStudentResult(studentId, examId, { publishedOnly = false, includeRank = true } = {}) {
   const studentResult = await query(`${STUDENT_SELECT} WHERE s.id = $1`, [studentId]);
@@ -162,9 +162,11 @@ export async function getStudentResult(studentId, examId, { publishedOnly = fals
   };
 }
 
-// ---------------------------------------------------------------- class summary
+// class summary
 
-export async function getClassSummary(examId, { departmentId, year, semester }) {
+// Loads every active student matching the filters with their calculated result.
+// Shared by the class summary and the class exports.
+export async function loadClassEntries(examId, { departmentId, year, semester } = {}) {
   const examRow = await loadExam(examId);
   const gradeScale = await loadGradeScale();
   const subjects = (await loadSubjects([examId])).get(examId) ?? [];
@@ -189,6 +191,11 @@ export async function getClassSummary(examId, { departmentId, year, semester }) 
   );
 
   const entries = addRanks(await computeEntries(studentResult.rows.map(toStudent), subjects, gradeScale));
+  return { examRow, gradeScale, subjects, entries };
+}
+
+export async function getClassSummary(examId, filters = {}) {
+  const { examRow, gradeScale, subjects, entries } = await loadClassEntries(examId, filters);
   const complete = entries
     .filter((entry) => entry.result.complete)
     .sort((a, b) => a.rank - b.rank || a.student.enrollmentNo.localeCompare(b.student.enrollmentNo));
@@ -278,7 +285,7 @@ export async function getClassSummary(examId, { departmentId, year, semester }) 
   };
 }
 
-// ---------------------------------------------------------------- student portal
+// student portal
 
 async function studentIdForUser(userId) {
   const { rows } = await query('SELECT student_id FROM users WHERE id = $1', [userId]);
