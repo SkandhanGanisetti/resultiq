@@ -361,3 +361,23 @@ export async function getMyResultDetail(userId, examId) {
   const studentId = await studentIdForUser(userId);
   return getStudentResult(studentId, examId, { publishedOnly: true, includeRank: false });
 }
+
+// dashboard
+
+// Results of every student who has at least one mark in the exam,
+// whatever their department or semester. Used by the dashboard.
+export async function loadExamParticipants(examId) {
+  const examRow = await loadExam(examId);
+  const gradeScale = await loadGradeScale();
+  const subjects = (await loadSubjects([examId])).get(examId) ?? [];
+  const { rows } = await query(
+    `${STUDENT_SELECT}
+     WHERE s.id IN (
+       SELECT m.student_id FROM marks m JOIN exam_subjects es ON es.id = m.exam_subject_id WHERE es.exam_id = $1
+     )
+     ORDER BY s.enrollment_no`,
+    [examId]
+  );
+  const entries = addRanks(await computeEntries(rows.map(toStudent), subjects, gradeScale));
+  return { exam: toExam(examRow), gradeScale, subjects, entries };
+}

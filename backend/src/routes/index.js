@@ -10,6 +10,7 @@ import marksRoutes from './marks.routes.js';
 import resultRoutes from './results.routes.js';
 import meRoutes from './me.routes.js';
 import reportRoutes from './reports.routes.js';
+import dashboardRoutes from './dashboard.routes.js';
 
 const router = Router();
 
@@ -28,6 +29,7 @@ router.use('/subjects', subjectRoutes);
 router.use('/exams/:id/marks', marksRoutes);
 router.use('/results', resultRoutes);
 router.use('/reports', reportRoutes);
+router.use('/dashboard', dashboardRoutes);
 router.use('/me', meRoutes);
 router.use('/exams', examRoutes);
 
