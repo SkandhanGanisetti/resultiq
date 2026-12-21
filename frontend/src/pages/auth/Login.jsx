@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Eye, EyeOff, GraduationCap } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import { getErrorMessage } from '../../utils/errors.js';
 import { homePathForRole } from '../../utils/roles.js';
@@ -70,10 +70,7 @@ export default function Login() {
       {/* Form side */}
       <div className="flex w-full flex-col justify-center px-6 py-10 sm:px-12 lg:w-1/2 lg:px-20">
         <div className="mx-auto w-full max-w-sm">
-          <div className="mb-8 flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-white">
-              <GraduationCap className="h-5 w-5" aria-hidden="true" />
-            </span>
+          <div className="mb-8">
             <span className="text-xl font-semibold">ResultIQ</span>
           </div>
 
