@@ -103,8 +103,8 @@ export default function Performance() {
                 data={chartData}
                 xKey="subject"
                 series={[
-                  { dataKey: 'you', name: 'You', color: '#1d4ed8' },
-                  { dataKey: 'classAverage', name: 'Class average', color: '#bfdbfe' },
+                  { dataKey: 'you', name: 'You', color: 'var(--chart-1)' },
+                  { dataKey: 'classAverage', name: 'Class average', color: 'var(--chart-3)' },
                 ]}
                 yMax={100}
               />

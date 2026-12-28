@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
 import Button from '../ui/Button.jsx';
+import ThemeToggle from '../ui/ThemeToggle.jsx';
 
 // Responsive layout:
 //  - phone  (< 768px):  top bar + bottom tab bar
@@ -12,7 +13,7 @@ export default function AppShell({ items, panelName }) {
 
   const sideLinkClass = ({ isActive }) =>
     `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors justify-center lg:justify-start ${
-      isActive ? 'bg-primary-light text-primary' : 'text-muted hover:bg-slate-50 hover:text-ink'
+      isActive ? 'bg-primary-light text-primary' : 'text-muted hover:bg-hover hover:text-ink'
     }`;
 
   const tabLinkClass = ({ isActive }) =>
@@ -45,6 +46,7 @@ export default function AppShell({ items, panelName }) {
             <span className="text-sm font-semibold text-ink">{panelName}</span>
           </div>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <div className="hidden text-right sm:block">
               <p className="text-sm font-medium leading-tight">{user?.fullName}</p>
               <p className="text-xs capitalize text-muted">{user?.role}</p>

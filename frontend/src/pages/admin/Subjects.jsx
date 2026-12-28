@@ -263,7 +263,7 @@ export default function Subjects() {
                   <button
                     type="button"
                     onClick={() => setModal({ open: true, subject })}
-                    className="rounded-md p-2 text-muted hover:bg-slate-100 hover:text-primary"
+                    className="rounded-md p-2 text-muted hover:bg-soft hover:text-primary"
                     aria-label={`Edit ${subject.name}`}
                   >
                     <Pencil className="h-4 w-4" aria-hidden="true" />

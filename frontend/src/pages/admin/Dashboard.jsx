@@ -168,7 +168,7 @@ function ExamSection({ data, examId, onExamChange }) {
           </p>
         </div>
         <div
-          className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"
+          className="mt-2 h-2 overflow-hidden rounded-full bg-soft"
           role="progressbar"
           aria-label="Marks entered"
           aria-valuenow={progress}
@@ -196,14 +196,14 @@ function ExamSection({ data, examId, onExamChange }) {
               subtitle="Students per grade"
               data={focus.gradeDistribution}
               xKey="grade"
-              series={[{ dataKey: 'count', name: 'Students', color: '#1d4ed8' }]}
+              series={[{ dataKey: 'count', name: 'Students', color: 'var(--chart-1)' }]}
             />
             <BarChartCard
               title="Subject averages"
               subtitle="Average marks as a percentage of the maximum"
               data={focus.subjects.map((subject) => ({ ...subject, average: subject.average ?? 0 }))}
               xKey="code"
-              series={[{ dataKey: 'average', name: 'Average %', color: '#60a5fa' }]}
+              series={[{ dataKey: 'average', name: 'Average %', color: 'var(--chart-2)' }]}
               yMax={100}
             />
           </div>

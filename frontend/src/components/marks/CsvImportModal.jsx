@@ -99,7 +99,7 @@ export default function CsvImportModal({ open, examId, sheet, onClose, onImporte
             type="file"
             accept=".csv,text/csv"
             onChange={onFileChange}
-            className="block w-full text-sm file:mr-3 file:rounded-lg file:border file:border-line file:bg-surface file:px-3 file:py-2 file:text-sm file:font-medium hover:file:bg-slate-50"
+            className="block w-full text-sm file:mr-3 file:rounded-lg file:border file:border-line file:bg-surface file:px-3 file:py-2 file:text-sm file:font-medium hover:file:bg-hover"
           />
           {fileName && <p className="mt-1.5 text-xs text-muted">Selected: {fileName}</p>}
         </div>

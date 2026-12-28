@@ -210,7 +210,7 @@ export default function Exams() {
                 </thead>
                 <tbody className="divide-y divide-line">
                   {items.map((exam) => (
-                    <tr key={exam.id} className="hover:bg-slate-50">
+                    <tr key={exam.id} className="hover:bg-hover">
                       <td className="px-4 py-3">
                         <p className="font-medium">{exam.name}</p>
                         <p className="text-xs text-muted">{exam.academicYear}</p>
@@ -235,7 +235,7 @@ export default function Exams() {
                           <button
                             type="button"
                             onClick={() => navigate(`/admin/exams/${exam.id}/edit`)}
-                            className="rounded-md p-2 text-muted hover:bg-slate-100 hover:text-primary"
+                            className="rounded-md p-2 text-muted hover:bg-soft hover:text-primary"
                             aria-label={`Edit ${exam.name}`}
                           >
                             <Pencil className="h-4 w-4" aria-hidden="true" />

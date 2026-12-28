@@ -10,6 +10,7 @@ import { homePathForRole } from '../../utils/roles.js';
 import Alert from '../../components/ui/Alert.jsx';
 import Button from '../../components/ui/Button.jsx';
 import Input from '../../components/ui/Input.jsx';
+import ThemeToggle from '../../components/ui/ThemeToggle.jsx';
 
 const schema = z.object({
   username: z.string().trim().min(1, 'This field is required'),
@@ -70,8 +71,9 @@ export default function Login() {
       {/* Form side */}
       <div className="flex w-full flex-col justify-center px-6 py-10 sm:px-12 lg:w-1/2 lg:px-20">
         <div className="mx-auto w-full max-w-sm">
-          <div className="mb-8">
+          <div className="mb-8 flex items-center justify-between">
             <span className="text-xl font-semibold">ResultIQ</span>
+            <ThemeToggle />
           </div>
 
           <h1 className="text-2xl font-semibold">{text.heading}</h1>
@@ -79,7 +81,7 @@ export default function Login() {
 
           {/* Role toggle */}
           <div
-            className="mt-6 grid grid-cols-2 rounded-lg bg-slate-100 p-1"
+            className="mt-6 grid grid-cols-2 rounded-lg bg-soft p-1"
             role="tablist"
             aria-label="Sign in as"
           >
@@ -141,7 +143,7 @@ export default function Login() {
       </div>
 
       {/* Brand side (desktop only) */}
-      <div className="hidden flex-col justify-between bg-primary p-12 text-white lg:flex lg:w-1/2">
+      <div className="hidden flex-col justify-between bg-brand p-12 text-white lg:flex lg:w-1/2">
         <span className="text-sm font-medium text-white/80">ResultIQ</span>
         <div>
           <h2 className="max-w-md text-4xl font-semibold leading-tight">

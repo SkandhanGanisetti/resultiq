@@ -192,7 +192,7 @@ export default function Departments() {
                   <button
                     type="button"
                     onClick={() => setModal({ open: true, department })}
-                    className="rounded-md p-2 text-muted hover:bg-slate-100 hover:text-primary"
+                    className="rounded-md p-2 text-muted hover:bg-soft hover:text-primary"
                     aria-label={`Edit ${department.name}`}
                   >
                     <Pencil className="h-4 w-4" aria-hidden="true" />

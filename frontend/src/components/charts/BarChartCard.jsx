@@ -1,4 +1,5 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { tooltipStyle } from './tooltipStyle.js';
 
 // series: [{ dataKey, name, color }]
 export default function BarChartCard({ title, subtitle, data, xKey, series, height = 260, yMax }) {
@@ -9,17 +10,17 @@ export default function BarChartCard({ title, subtitle, data, xKey, series, heig
       <div className="mt-4" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-            <XAxis dataKey={xKey} tick={{ fontSize: 12, fill: '#64748b' }} tickLine={false} axisLine={false} />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid)" />
+            <XAxis dataKey={xKey} tick={{ fontSize: 12, fill: 'var(--chart-text)' }} tickLine={false} axisLine={false} />
             <YAxis
-              tick={{ fontSize: 12, fill: '#64748b' }}
+              tick={{ fontSize: 12, fill: 'var(--chart-text)' }}
               tickLine={false}
               axisLine={false}
               allowDecimals={false}
               domain={[0, yMax ?? 'auto']}
             />
-            <Tooltip cursor={{ fill: '#f1f5f9' }} />
-            {series.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
+            <Tooltip cursor={{ fill: 'var(--chart-cursor)' }} contentStyle={tooltipStyle} labelStyle={{ color: 'var(--color-ink)' }} />
+            {series.length > 1 && <Legend wrapperStyle={{ fontSize: 12, color: 'var(--chart-text)' }} />}
             {series.map((item) => (
               <Bar key={item.dataKey} dataKey={item.dataKey} name={item.name} fill={item.color} radius={[4, 4, 0, 0]} maxBarSize={36} />
             ))}

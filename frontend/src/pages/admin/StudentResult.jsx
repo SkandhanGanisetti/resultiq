@@ -178,8 +178,8 @@ export default function StudentResult() {
             })}
             xKey="subject"
             series={[
-              { dataKey: 'student', name: data.student.fullName, color: '#1d4ed8' },
-              { dataKey: 'classAverage', name: 'Class average', color: '#bfdbfe' },
+              { dataKey: 'student', name: data.student.fullName, color: 'var(--chart-1)' },
+              { dataKey: 'classAverage', name: 'Class average', color: 'var(--chart-3)' },
             ]}
             yMax={100}
           />

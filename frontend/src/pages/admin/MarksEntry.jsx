@@ -35,7 +35,7 @@ function MarksCell({ student, subject, value, onChange }) {
         disabled={value.absent}
         value={value.marks}
         onChange={(event) => onChange({ ...value, marks: event.target.value })}
-        className={`w-24 rounded-lg border bg-surface px-2.5 py-2 text-sm focus:outline-none focus:ring-2 disabled:bg-slate-100 disabled:text-muted ${
+        className={`w-24 rounded-lg border bg-surface px-2.5 py-2 text-sm focus:outline-none focus:ring-2 disabled:bg-soft disabled:text-muted ${
           error ? 'border-danger focus:ring-danger/30' : 'border-line focus:border-primary focus:ring-primary/30'
         }`}
       />

@@ -10,7 +10,8 @@
     "db:migrate": "node src/db/migrate.js",
     "db:init": "node src/db/migrate.js",
     "db:seed": "node src/db/seed.js",
-    "db:seed:demo": "node src/db/seedDemo.js"
+    "db:seed:demo": "node src/db/seedDemo.js",
+    "test": "node --test"
   },
   "license": "ISC",
   "dependencies": {

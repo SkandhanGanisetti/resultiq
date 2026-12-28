@@ -225,14 +225,14 @@ export default function ClassSummary() {
                     subtitle="Number of students per grade"
                     data={data.gradeDistribution}
                     xKey="grade"
-                    series={[{ dataKey: 'count', name: 'Students', color: '#1d4ed8' }]}
+                    series={[{ dataKey: 'count', name: 'Students', color: 'var(--chart-1)' }]}
                   />
                   <BarChartCard
                     title="Subject-wise average"
                     subtitle="Average marks as a percentage of the maximum"
                     data={data.subjectStats.map((subject) => ({ subject: subject.code, average: subject.averagePercent ?? 0 }))}
                     xKey="subject"
-                    series={[{ dataKey: 'average', name: 'Average %', color: '#60a5fa' }]}
+                    series={[{ dataKey: 'average', name: 'Average %', color: 'var(--chart-2)' }]}
                     yMax={100}
                   />
                 </div>
@@ -305,7 +305,7 @@ export default function ClassSummary() {
                       </thead>
                       <tbody className="divide-y divide-line">
                         {data.ranking.map((row) => (
-                          <tr key={row.studentId} className="hover:bg-slate-50">
+                          <tr key={row.studentId} className="hover:bg-hover">
                             <td className="px-4 py-3 font-medium">{row.rank}</td>
                             <td className="px-4 py-3">
                               <button type="button" onClick={() => openStudent(row.studentId)} className="font-medium text-primary hover:underline">

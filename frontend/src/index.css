@@ -17,6 +17,53 @@
   --color-danger-light: #fee2e2;
   --color-warning: #d97706;
   --color-warning-light: #fef3c7;
+  --color-danger-dark: #b91c1c;
+  --color-on-primary: #ffffff;
+  --color-soft: #f1f5f9;
+  --color-hover: #f8fafc;
+  --color-skeleton: #e2e8f0;
+  --color-brand: #1d4ed8;
+}
+
+/* Chart colours are plain variables so charts can read them directly. */
+:root {
+  --chart-1: #1d4ed8;
+  --chart-2: #60a5fa;
+  --chart-3: #bfdbfe;
+  --chart-grid: #e2e8f0;
+  --chart-text: #64748b;
+  --chart-cursor: #f1f5f9;
+  color-scheme: light;
+}
+
+/* Dark theme: same names, different values. */
+:root.dark {
+  --color-primary: #60a5fa;
+  --color-primary-dark: #93c5fd;
+  --color-primary-light: #172554;
+  --color-surface: #111a2b;
+  --color-page: #0b1220;
+  --color-line: #233047;
+  --color-ink: #e6ebf3;
+  --color-muted: #94a3b8;
+  --color-success: #4ade80;
+  --color-success-light: #0f2e1d;
+  --color-danger: #f87171;
+  --color-danger-light: #3b1719;
+  --color-warning: #fbbf24;
+  --color-warning-light: #38270a;
+  --color-danger-dark: #fca5a5;
+  --color-on-primary: #0b1220;
+  --color-soft: #1b2639;
+  --color-hover: #162033;
+  --color-skeleton: #1f2b40;
+  --chart-1: #60a5fa;
+  --chart-2: #3b82f6;
+  --chart-3: #1e40af;
+  --chart-grid: #233047;
+  --chart-text: #94a3b8;
+  --chart-cursor: #1b2639;
+  color-scheme: dark;
 }
 
 html,

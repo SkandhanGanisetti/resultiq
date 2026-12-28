@@ -223,7 +223,7 @@ export default function Students() {
                 </thead>
                 <tbody className="divide-y divide-line">
                   {items.map((student) => (
-                    <tr key={student.id} className="hover:bg-slate-50">
+                    <tr key={student.id} className="hover:bg-hover">
                       <td className="px-4 py-3 font-medium">{student.enrollmentNo}</td>
                       <td className="px-4 py-3">
                         <p>{student.fullName}</p>
@@ -243,7 +243,7 @@ export default function Students() {
                           <button
                             type="button"
                             onClick={() => navigate(`/admin/students/${student.id}/edit`)}
-                            className="rounded-md p-2 text-muted hover:bg-slate-100 hover:text-primary"
+                            className="rounded-md p-2 text-muted hover:bg-soft hover:text-primary"
                             aria-label={`Edit ${student.fullName}`}
                           >
                             <Pencil className="h-4 w-4" aria-hidden="true" />

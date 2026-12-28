@@ -3,7 +3,7 @@ const variants = {
   danger: 'bg-danger-light text-danger',
   warning: 'bg-warning-light text-warning',
   info: 'bg-primary-light text-primary',
-  neutral: 'bg-slate-100 text-muted',
+  neutral: 'bg-soft text-muted',
 };
 
 export default function Badge({ variant = 'neutral', children }) {
