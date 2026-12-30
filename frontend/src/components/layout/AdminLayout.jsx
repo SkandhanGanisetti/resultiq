@@ -1,4 +1,4 @@
-import { ChartColumn, ClipboardList, FilePenLine, LayoutDashboard, Users } from 'lucide-react';
+import { ChartColumn, ClipboardList, FilePenLine, LayoutDashboard, Megaphone, Users } from 'lucide-react';
 import AppShell from './AppShell.jsx';
 
 const items = [
@@ -7,6 +7,7 @@ const items = [
   { to: '/admin/exams', label: 'Exams', icon: ClipboardList },
   { to: '/admin/marks', label: 'Marks', icon: FilePenLine },
   { to: '/admin/reports', label: 'Reports', icon: ChartColumn },
+  { to: '/admin/notices', label: 'Notices', icon: Megaphone },
 ];
 
 export default function AdminLayout() {

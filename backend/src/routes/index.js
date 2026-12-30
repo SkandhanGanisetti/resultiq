@@ -11,6 +11,7 @@ import resultRoutes from './results.routes.js';
 import meRoutes from './me.routes.js';
 import reportRoutes from './reports.routes.js';
 import dashboardRoutes from './dashboard.routes.js';
+import noticeRoutes from './notices.routes.js';
 
 const router = Router();
 
@@ -30,6 +31,7 @@ router.use('/exams/:id/marks', marksRoutes);
 router.use('/results', resultRoutes);
 router.use('/reports', reportRoutes);
 router.use('/dashboard', dashboardRoutes);
+router.use('/notices', noticeRoutes);
 router.use('/me', meRoutes);
 router.use('/exams', examRoutes);
 

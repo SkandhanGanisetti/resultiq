@@ -18,3 +18,14 @@ export const formatMarks = (value) => (value === null || value === undefined ? '
 
 export const formatPercent = (value) =>
   value === null || value === undefined ? '—' : `${Number(value).toFixed(2)}%`;
+
+// '2026-12-30T08:15:00.000Z' -> '30 Dec 2026' (shown in the college's time zone)
+export const formatPostedDate = (value) =>
+  value
+    ? new Date(value).toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'Asia/Kolkata',
+      })
+    : '—';

@@ -8,6 +8,19 @@ import ThemeToggle from '../ui/ThemeToggle.jsx';
 //  - phone  (< 768px):  top bar + bottom tab bar
 //  - tablet (>= 768px): icon-only sidebar
 //  - desktop (>= 1024px): full sidebar with labels
+// Small red count shown on a nav item (for example unread notices).
+function CountBadge({ count, className = '' }) {
+  if (!count) return null;
+  return (
+    <span
+      className={`absolute flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-semibold leading-none text-on-primary ${className}`}
+      aria-label={`${count} unread`}
+    >
+      {count > 9 ? '9+' : count}
+    </span>
+  );
+}
+
 export default function AppShell({ items, panelName }) {
   const { user, logout } = useAuth();
 
@@ -30,10 +43,21 @@ export default function AppShell({ items, panelName }) {
           <span className="hidden text-lg font-semibold lg:block">ResultIQ</span>
         </div>
         <nav className="flex-1 space-y-1 p-3" aria-label="Main navigation">
-          {items.map(({ to, label, icon: Icon }) => (
+          {items.map(({ to, label, icon: Icon, badge }) => (
             <NavLink key={to} to={to} className={sideLinkClass} title={label}>
-              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="relative shrink-0">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+                <CountBadge count={badge} className="-right-2 -top-2 lg:hidden" />
+              </span>
               <span className="hidden lg:inline">{label}</span>
+              {badge > 0 && (
+                <span
+                  className="ml-auto hidden h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1.5 text-xs font-semibold text-on-primary lg:flex"
+                  aria-label={`${badge} unread`}
+                >
+                  {badge > 9 ? '9+' : badge}
+                </span>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -68,9 +92,12 @@ export default function AppShell({ items, panelName }) {
         className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label="Main navigation"
       >
-        {items.map(({ to, label, icon: Icon }) => (
+        {items.map(({ to, label, icon: Icon, badge }) => (
           <NavLink key={to} to={to} className={tabLinkClass}>
-            <Icon className="h-5 w-5" aria-hidden="true" />
+            <span className="relative">
+              <Icon className="h-5 w-5" aria-hidden="true" />
+              <CountBadge count={badge} className="-right-2.5 -top-2" />
+            </span>
             {label}
           </NavLink>
         ))}

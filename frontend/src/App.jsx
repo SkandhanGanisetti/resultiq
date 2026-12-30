@@ -11,10 +11,12 @@ import Unauthorized from './pages/Unauthorized.jsx';
 import Skeleton from './components/ui/Skeleton.jsx';
 
 // Pages are loaded when first visited, so the first screen downloads less code.
+const NoticeBoard = lazy(() => import('./pages/student/NoticeBoard.jsx'));
 const MyResults = lazy(() => import('./pages/student/MyResults.jsx'));
 const Performance = lazy(() => import('./pages/student/Performance.jsx'));
 const Profile = lazy(() => import('./pages/student/Profile.jsx'));
 const ClassSummary = lazy(() => import('./pages/admin/ClassSummary.jsx'));
+const Notices = lazy(() => import('./pages/admin/Notices.jsx'));
 const Dashboard = lazy(() => import('./pages/admin/Dashboard.jsx'));
 const Departments = lazy(() => import('./pages/admin/Departments.jsx'));
 const ExamForm = lazy(() => import('./pages/admin/ExamForm.jsx'));
@@ -56,6 +58,7 @@ export default function App() {
               <Route path="subjects" element={<Subjects />} />
             </Route>
             <Route path="marks" element={<MarksEntry />} />
+            <Route path="notices" element={<Notices />} />
             <Route path="reports">
               <Route index element={<ClassSummary />} />
               <Route path="student/:studentId" element={<StudentResult />} />
@@ -68,6 +71,7 @@ export default function App() {
           <Route path="/student" element={<StudentLayout />}>
             <Route index element={<Navigate to="results" replace />} />
             <Route path="results" element={<MyResults />} />
+            <Route path="notices" element={<NoticeBoard />} />
             <Route path="performance" element={<Performance />} />
             <Route path="profile" element={<Profile />} />
           </Route>
